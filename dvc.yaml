@@ -1,0 +1,23 @@
+stages:
+  preprocess:
+    cmd: py src/preprocess.py
+    deps:
+    - data/data.csv
+    - src/preprocess.py
+    outs:
+    - data/processed.csv
+  train:
+    cmd: py src/train.py
+    deps:
+    - data/processed.csv
+    - src/train.py
+    outs:
+    - model/model.pkl
+  evaluate:
+    cmd: py src/evaluate.py
+    deps:
+    - data/processed.csv
+    - model/model.pkl
+    - src/evaluate.py
+    metrics:
+    - metrics.txt
